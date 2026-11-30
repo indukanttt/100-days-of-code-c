@@ -1,0 +1,13 @@
+#include<stdio.h>
+#include <stdlib.h>
+int main() {
+    long long n,s=0;
+    scanf("%lld",&n);
+    n=llabs(n);
+    while(n) {
+        s+=n%10;
+        n/=10;
+    }
+    printf("Sum of digits = %lld",s);
+    return 0;
+}
