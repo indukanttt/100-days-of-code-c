@@ -1,0 +1,18 @@
+
+#include<stdio.h>
+#include <stdlib.h>
+int main() {
+    long long n;
+    scanf("%lld",&n);
+    int sign=n<0?-1:1;
+    long long x=llabs(n),p=1,last=x%10,first=x;
+    while(first>=10) {
+        first/=10;
+        p*=10;
+    }
+    long long mid=x%p/10;
+    long long r=last*p+mid*10+first;
+    r*=sign;
+    printf("%lld",r);
+    return 0;
+}
