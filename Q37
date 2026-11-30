@@ -1,0 +1,17 @@
+#include<stdio.h>
+#include <stdlib.h>
+int main() {
+    long long a,b,x,y;
+    scanf("%lld%lld",&a,&b);
+    x=llabs(a);
+    y=llabs(b);
+    long long p=x,q=y;
+    while(q) {
+        long long t=p%q;
+        p=q;
+        q=t;
+    }
+    printf("LCM = %lld",p?llabs(x*y)/p:0);
+    return 0;
+}
+
