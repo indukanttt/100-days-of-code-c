@@ -1,0 +1,22 @@
+#include<stdio.h>
+int main() {
+    char s[1000], best[1000], cur[1000];
+    int i=0,j=0,max=0,len;
+    fgets(s,sizeof(s),stdin);
+    while(1) {
+        if(s[i]!=' '&&s[i]!='\n'&&s[i]!='\0') cur[j++]=s[i];
+        else {
+            cur[j]='\0';
+            len=j;
+            if(len>max) {
+                max=len;
+                for(int k=0;k<=j;k++) best[k]=cur[k];
+            }
+            j=0;
+            if(s[i]=='\0'||s[i]=='\n') break;
+        }
+        i++;
+    }
+    printf("%s",best);
+    return 0;
+}
