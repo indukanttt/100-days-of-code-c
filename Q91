@@ -1,0 +1,12 @@
+#include<stdio.h>
+#include <ctype.h>
+int main() {
+    char s[1000];
+    int i;
+    fgets(s,sizeof(s),stdin);
+    for(i=0;s[i]!='\0';i++) {
+        char ch=tolower((unsigned char)s[i]);
+        if(!(ch=='a'||ch=='e'||ch=='i'||ch=='o'||ch=='u')) putchar(s[i]);
+    }
+    return 0;
+}
