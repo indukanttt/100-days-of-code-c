@@ -1,0 +1,15 @@
+#include<stdio.h>
+int main() {
+    char s[1000];
+    int i=0,newword=1;
+    fgets(s,sizeof(s),stdin);
+    while(s[i]!='\0'&&s[i]!='\n') {
+        if(s[i]!=' '&&newword) {
+            printf("%c.",s[i]);
+            newword=0;
+        }
+        if(s[i]==' ') newword=1;
+        i++;
+    }
+    return 0;
+}
