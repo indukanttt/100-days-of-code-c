@@ -1,0 +1,14 @@
+#include<stdio.h>
+#include <ctype.h>
+int main() {
+    char s[1000];
+    int sp=0,d=0,sc=0,i;
+    fgets(s,sizeof(s),stdin);
+    for(i=0;s[i]!='\0'&&s[i]!='\n';i++) {
+        if(s[i]==' ') sp++;
+        else if(isdigit((unsigned char)s[i])) d++;
+        else if(!isalpha((unsigned char)s[i])) sc++;
+    }
+    printf("Spaces=%d, Digits=%d, Special=%d",sp,d,sc);
+    return 0;
+}
