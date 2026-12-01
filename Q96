@@ -1,0 +1,26 @@
+#include<stdio.h>
+#include <string.h>
+void reverse(char *s,int l,int r) {
+    while(l<r) {
+        char t=s[l];
+        s[l]=s[r];
+        s[r]=t;
+        l++;
+        r--;
+    }
+}
+int main() {
+    char s[1000];
+    int start=0,i;
+    fgets(s,sizeof(s),stdin);
+    for(i=0;;i++) {
+        if(s[i]==' '||s[i]=='\n'||s[i]=='\0') {
+            reverse(s,start,i-1);
+            start=i+1;
+            if(s[i]=='\0'||s[i]=='\n') break;
+        }
+    }
+    printf("%s",s);
+    return 0;
+}
+
