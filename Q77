@@ -1,0 +1,12 @@
+#include<stdio.h>
+int main() {
+    int n,i,j,distinct=1;
+    scanf("%d",&n);
+    int a[n][n], d[n];
+    for(i=0;i<n;i++) for(j=0;j<n;j++) scanf("%d",&a[i][j]);
+    for(i=0;i<n;i++) d[i]=a[i][i];
+    for(i=0;i<n;i++) for(j=i+1;j<n;j++)
+    if(d[i]==d[j]) distinct=0;
+    printf(distinct ? "True" : "False");
+    return 0;
+}
