@@ -1,0 +1,16 @@
+#include<stdio.h>
+#include <string.h>
+int main() {
+    char s[1000], *tok[50];
+    int n=0,i;
+    fgets(s,sizeof(s),stdin);
+    s[strcspn(s,"\n")]='\0';
+    char *p=strtok(s," ");
+    while(p&&n<50) {
+        tok[n++]=p;
+        p=strtok(NULL," ");
+    }
+    for(i=0;i<n-1;i++) printf("%c.",tok[i][0]);
+    if(n) printf(" %s",tok[n-1]);
+    return 0;
+}
