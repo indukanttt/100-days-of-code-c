@@ -1,0 +1,12 @@
+#include<stdio.h>
+int main() {
+    int n,sum=0,x;
+    scanf("%d",&n);
+    for(int i=0;i<n;i++) {
+        scanf("%d",&x);
+        sum+=x;
+    }
+    // For an array of n elements containing 1..n-1 plus one duplicate:
+    printf("%d",sum-(n-1)*n/2);
+    return 0;
+}
